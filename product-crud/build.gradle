@@ -1,0 +1,33 @@
+apply plugin: 'java'
+apply plugin: 'war'
+
+group = project.findProperty('group') ?: 'com.example'
+version = project.findProperty('version') ?: '1.0.0'
+
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    // Java EE 8 API.
+    // Provided by Open Liberty at runtime.
+    providedCompile 'javax:javaee-api:8.0'
+
+    // JSTL used by the JSP pages.
+    compile 'javax.servlet:jstl:1.2'
+
+    // Unit testing.
+    testCompile 'junit:junit:4.12'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+war {
+    baseName = 'product-crud'
+}

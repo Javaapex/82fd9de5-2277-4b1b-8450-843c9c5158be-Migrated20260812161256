@@ -1,0 +1,436 @@
+{
+  "jobId": "default",
+  "status": "ready",
+  "applicationProfile": {
+    "applicationType": "JSP_UI",
+    "frameworkSignals": {
+      "springBoot": false,
+      "restController": false,
+      "mvcController": false,
+      "uiFramework": "JSP",
+      "hasUi": true,
+      "legacyEnterprise": true,
+      "openApiSpec": null,
+      "springBootPackage": ""
+    },
+    "recommendedFunctionalTools": [
+      "PLAYWRIGHT",
+      "SELENIUM"
+    ],
+    "endpoints": [],
+    "uiRoutes": [
+      {
+        "route": "/index.jsp",
+        "source_file": "index.jsp",
+        "page_type": "jsp"
+      }
+    ],
+    "runtime": {
+      "requiresServerStartup": true,
+      "defaultPort": 8080,
+      "allocatedPort": 57664,
+      "baseUrl": "http://127.0.0.1:57664"
+    }
+  },
+  "testPlan": {
+    "strategy": "source_analyzed_functional_tests",
+    "planning": {
+      "mode": "deterministic_profile_plus_llm",
+      "llmEnhanced": true,
+      "schemaVersion": "functional-test-plan.v3",
+      "endpointsDetected": 0,
+      "uiRoutesDetected": 1,
+      "pagesAnalyzed": 2,
+      "message": "Generated from deep source analysis: 0 API endpoint(s), 1 UI route(s), 2 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+      "llmProvider": "groq",
+      "llmAddedTests": 20,
+      "llmMessage": "LLM supplied valid structured functional tests that were merged into stable templates."
+    },
+    "tests": [
+      {
+        "name": "Navigate to /index.jsp and verify page content renders correctly",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/index.jsp",
+        "source_file": "index.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/index.jsp"
+          }
+        ]
+      },
+      {
+        "name": "Page /index.jsp renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/index.jsp",
+        "source_file": "index.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/index.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Navigate to /index.jsp and verify page content renders correctly",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/index.jsp",
+        "source_file": "index.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/index.jsp"
+          }
+        ]
+      },
+      {
+        "name": "Page /index.jsp renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/index.jsp",
+        "source_file": "index.jsp",
+        "page_type": "jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/index.jsp"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Submit product form with valid data",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/product-form.jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/products"
+          },
+          {
+            "type": "fill",
+            "locator": "#name",
+            "value": "Test Product"
+          },
+          {
+            "type": "fill",
+            "locator": "#description",
+            "value": "This is a test product"
+          },
+          {
+            "type": "fill",
+            "locator": "#price",
+            "value": "99.99"
+          },
+          {
+            "type": "click",
+            "locator": "button[type=submit]"
+          }
+        ],
+        "method": "POST"
+      },
+      {
+        "name": "Submit product form with valid data",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/product-form.jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/products"
+          },
+          {
+            "type": "fill",
+            "locator": "#name",
+            "value": "Test Product"
+          },
+          {
+            "type": "fill",
+            "locator": "#description",
+            "value": "This is a test product"
+          },
+          {
+            "type": "fill",
+            "locator": "#price",
+            "value": "99.99"
+          },
+          {
+            "type": "click",
+            "locator": "button[type=submit]"
+          }
+        ],
+        "method": "POST"
+      },
+      {
+        "name": "View product list page",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/product-list.jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/products"
+          }
+        ],
+        "method": "GET"
+      },
+      {
+        "name": "View product list page",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/product-list.jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/products"
+          }
+        ],
+        "method": "GET"
+      },
+      {
+        "name": "Delete product",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/product-list.jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/products?action=delete&id=1"
+          },
+          {
+            "type": "click",
+            "locator": "button[type=submit]"
+          }
+        ],
+        "method": "POST"
+      },
+      {
+        "name": "Delete product",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/product-list.jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/products?action=delete&id=1"
+          },
+          {
+            "type": "click",
+            "locator": "button[type=submit]"
+          }
+        ],
+        "method": "POST"
+      },
+      {
+        "name": "View product details page",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/product-details.jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/products?id=1"
+          }
+        ],
+        "method": "GET"
+      },
+      {
+        "name": "View product details page",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/product-details.jsp",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/products?id=1"
+          }
+        ],
+        "method": "GET"
+      }
+    ]
+  },
+  "generatedFiles": [
+    "playwright/functional.spec.ts",
+    "playwright/package.json",
+    "playwright/playwright.config.ts",
+    "selenium/src/test/java/GeneratedSeleniumFunctionalTest.java",
+    "selenium/pom.xml"
+  ],
+  "runtime": {
+    "status": "ready",
+    "executionMode": "external_validation",
+    "containerRequired": false,
+    "containerAvailable": true,
+    "containerBinary": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+    "appStartCommand": "java -jar target/*.jar --server.port=53374",
+    "runnerCommands": [
+      {
+        "tool": "PLAYWRIGHT",
+        "command": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE run --rm -v C:\\migrations\\workspace_restores\\9a603fa4-1ce3-4b12-af71-52978ab1fa5b\\tests-20260812-104839-2095e586\\.functional_tests:/work -w /work/playwright mcr.microsoft.com/playwright npx playwright test --reporter=html,junit"
+      },
+      {
+        "tool": "SELENIUM",
+        "command": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE run --rm -p 4444:4444 selenium/standalone-chrome"
+      }
+    ],
+    "baseUrl": "http://localhost:53374",
+    "containerBaseUrl": "http://host.docker.internal:53374",
+    "message": "External validation mode \u2014 the application will be built, started on a dynamic port, and real test runners will execute against the live app."
+  },
+  "execution": {
+    "status": "failed",
+    "message": "External validation (static_file_server server on http://127.0.0.1:57664): 6 tests run, 0 passed, 6 failed.",
+    "startup": {
+      "required": true,
+      "started": true,
+      "port": 57664,
+      "baseUrl": "http://127.0.0.1:57664",
+      "server_type": "static_file_server",
+      "serving_dir": "C:\\migrations\\local_project_staging\\bce2f337-c5f4-453d-ac3a-ab5583f77474-original\\product-crud\\src\\main\\webapp",
+      "proxied_api_prefixes": [],
+      "backend_proxy_target": null,
+      "message": "Static file server started on port 57664 serving src\\main\\webapp"
+    },
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit",
+          "--browser=chromium"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 11.096,
+        "output": "<testsuites id=\"\" name=\"\" tests=\"6\" failures=\"0\" skipped=\"0\" errors=\"6\" time=\"6.964784\">\n<testsuite name=\"functional.spec.ts\" timestamp=\"2026-08-12T10:55:04.665Z\" hostname=\"chromium\" tests=\"6\" failures=\"0\" skipped=\"0\" time=\"0.016\" errors=\"6\">\n<testcase name=\"Navigate to /index.jsp and verify page content renders correctly\" classname=\"functional.spec.ts\" time=\"0.002\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Navigate-to-ind-62409-e-content-renders-correctly-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Navigate-to-ind-62409-e-content-renders-correctly-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:17:5 \u203a Navigate to /index.jsp and verify page content renders correctly \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Navigate-to-ind-62409-e-content-renders-correctly-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Navigate-to-ind-62409-e-content-renders-correctly-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Navigate-to-ind-62409-e-content-renders-correctly-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Page /index.jsp renders without errors\" classname=\"functional.spec.ts\" time=\"0.002\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Page-index-jsp-renders-without-errors-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Page-index-jsp-renders-without-errors-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:25:5 \u203a Page /index.jsp renders without errors \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Page-index-jsp-renders-without-errors-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Page-index-jsp-renders-without-errors-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Page-index-jsp-renders-without-errors-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Submit product form with valid data\" classname=\"functional.spec.ts\" time=\"0.001\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Submit-product-form-with-valid-data-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Submit-product-form-with-valid-data-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:36:5 \u203a Submit product form with valid data \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Submit-product-form-with-valid-data-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Submit-product-form-with-valid-data-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Submit-product-form-with-valid-data-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"View product list page\" classname=\"functional.spec.ts\" time=\"0.002\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-View-product-list-page-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-View-product-list-page-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:53:5 \u203a View product list page \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-View-product-list-page-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-View-product-list-page-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-View-product-list-page-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Delete product\" classname=\"functional.spec.ts\" time=\"0.008\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Delete-product-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Delete-product-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:61:5 \u203a Delete product \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Delete-product-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Delete-product-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Delete-product-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"View product details page\" classname=\"functional.spec.ts\" time=\"0.001\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-View-product-details-page-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-View-product-details-page-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:72:5 \u203a View product details page \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-View-product-details-page-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-View-product-details-page-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-View-product-details-page-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "output_tail": "nth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:72:5 \u203a View product details page \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-View-product-details-page-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-View-product-details-page-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-View-product-details-page-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "tests_run": 6,
+        "tests_passed": 0,
+        "tests_failed": 6,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "playwright",
+        "report_index_path": "C:\\migrations\\workspace_restores\\9a603fa4-1ce3-4b12-af71-52978ab1fa5b\\tests-20260812-104839-2095e586\\.functional_tests\\playwright\\playwright-report\\index.html"
+      },
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 0.166,
+        "output": "The JAVA_HOME environment variable is not defined correctly, \r\nthis environment variable is needed to run this program.",
+        "output_tail": "The JAVA_HOME environment variable is not defined correctly, \r\nthis environment variable is needed to run this program.",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "allure",
+        "message": "The JAVA_HOME environment variable is not defined correctly, \r\nthis environment variable is needed to run this program."
+      }
+    ],
+    "tests_run": 6,
+    "tests_passed": 0,
+    "tests_failed": 6,
+    "execution_mode": "external_validation",
+    "base_url": "http://127.0.0.1:57664",
+    "server_type": "static_file_server"
+  },
+  "executionDetails": {
+    "status": "failed",
+    "tests_run": 6,
+    "tests_passed": 0,
+    "tests_failed": 6,
+    "message": "External validation (static_file_server server on http://127.0.0.1:57664): 6 tests run, 0 passed, 6 failed.",
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit",
+          "--browser=chromium"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 11.096,
+        "output": "<testsuites id=\"\" name=\"\" tests=\"6\" failures=\"0\" skipped=\"0\" errors=\"6\" time=\"6.964784\">\n<testsuite name=\"functional.spec.ts\" timestamp=\"2026-08-12T10:55:04.665Z\" hostname=\"chromium\" tests=\"6\" failures=\"0\" skipped=\"0\" time=\"0.016\" errors=\"6\">\n<testcase name=\"Navigate to /index.jsp and verify page content renders correctly\" classname=\"functional.spec.ts\" time=\"0.002\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Navigate-to-ind-62409-e-content-renders-correctly-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Navigate-to-ind-62409-e-content-renders-correctly-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:17:5 \u203a Navigate to /index.jsp and verify page content renders correctly \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Navigate-to-ind-62409-e-content-renders-correctly-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Navigate-to-ind-62409-e-content-renders-correctly-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Navigate-to-ind-62409-e-content-renders-correctly-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Page /index.jsp renders without errors\" classname=\"functional.spec.ts\" time=\"0.002\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Page-index-jsp-renders-without-errors-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Page-index-jsp-renders-without-errors-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:25:5 \u203a Page /index.jsp renders without errors \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Page-index-jsp-renders-without-errors-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Page-index-jsp-renders-without-errors-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Page-index-jsp-renders-without-errors-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Submit product form with valid data\" classname=\"functional.spec.ts\" time=\"0.001\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Submit-product-form-with-valid-data-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Submit-product-form-with-valid-data-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:36:5 \u203a Submit product form with valid data \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Submit-product-form-with-valid-data-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Submit-product-form-with-valid-data-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Submit-product-form-with-valid-data-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"View product list page\" classname=\"functional.spec.ts\" time=\"0.002\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-View-product-list-page-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-View-product-list-page-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:53:5 \u203a View product list page \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-View-product-list-page-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-View-product-list-page-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-View-product-list-page-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"Delete product\" classname=\"functional.spec.ts\" time=\"0.008\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-Delete-product-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-Delete-product-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:61:5 \u203a Delete product \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-Delete-product-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-Delete-product-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-Delete-product-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"View product details page\" classname=\"functional.spec.ts\" time=\"0.001\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-View-product-details-page-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-View-product-details-page-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:72:5 \u203a View product details page \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-View-product-details-page-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-View-product-details-page-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-View-product-details-page-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "output_tail": "nth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:72:5 \u203a View product details page \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-View-product-details-page-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-View-product-details-page-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-View-product-details-page-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "tests_run": 6,
+        "tests_passed": 0,
+        "tests_failed": 6,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "playwright",
+        "report_index_path": "C:\\migrations\\workspace_restores\\9a603fa4-1ce3-4b12-af71-52978ab1fa5b\\tests-20260812-104839-2095e586\\.functional_tests\\playwright\\playwright-report\\index.html"
+      },
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 0.166,
+        "output": "The JAVA_HOME environment variable is not defined correctly, \r\nthis environment variable is needed to run this program.",
+        "output_tail": "The JAVA_HOME environment variable is not defined correctly, \r\nthis environment variable is needed to run this program.",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "allure",
+        "message": "The JAVA_HOME environment variable is not defined correctly, \r\nthis environment variable is needed to run this program."
+      }
+    ]
+  }
+}

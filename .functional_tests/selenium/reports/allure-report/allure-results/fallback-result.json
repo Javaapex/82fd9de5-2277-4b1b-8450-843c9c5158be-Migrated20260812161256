@@ -1,0 +1,20 @@
+[
+  {
+    "name": "GeneratedSeleniumFunctionalTest",
+    "status": "broken",
+    "statusDetails": {
+      "message": "Maven build completed with errors (exit code != 0)."
+    },
+    "stage": "finished",
+    "start": 1786532113193,
+    "stop": 1786532113193,
+    "parameters": [],
+    "fullName": "com.example.GeneratedSeleniumFunctionalTest",
+    "labels": [
+      {
+        "name": "suite",
+        "value": "GeneratedSeleniumFunctionalTest"
+      }
+    ]
+  }
+]

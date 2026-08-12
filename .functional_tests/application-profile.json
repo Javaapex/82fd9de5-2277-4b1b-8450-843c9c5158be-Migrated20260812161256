@@ -1,0 +1,31 @@
+{
+  "applicationType": "JSP_UI",
+  "frameworkSignals": {
+    "springBoot": false,
+    "restController": false,
+    "mvcController": false,
+    "uiFramework": "JSP",
+    "hasUi": true,
+    "legacyEnterprise": true,
+    "openApiSpec": null,
+    "springBootPackage": ""
+  },
+  "recommendedFunctionalTools": [
+    "PLAYWRIGHT",
+    "SELENIUM"
+  ],
+  "endpoints": [],
+  "uiRoutes": [
+    {
+      "route": "/index.jsp",
+      "source_file": "index.jsp",
+      "page_type": "jsp"
+    }
+  ],
+  "runtime": {
+    "requiresServerStartup": true,
+    "defaultPort": 8080,
+    "allocatedPort": 57664,
+    "baseUrl": "http://127.0.0.1:57664"
+  }
+}

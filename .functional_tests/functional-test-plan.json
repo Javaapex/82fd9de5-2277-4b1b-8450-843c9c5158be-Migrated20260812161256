@@ -1,0 +1,247 @@
+{
+  "strategy": "source_analyzed_functional_tests",
+  "planning": {
+    "mode": "deterministic_profile_plus_llm",
+    "llmEnhanced": true,
+    "schemaVersion": "functional-test-plan.v3",
+    "endpointsDetected": 0,
+    "uiRoutesDetected": 1,
+    "pagesAnalyzed": 2,
+    "message": "Generated from deep source analysis: 0 API endpoint(s), 1 UI route(s), 2 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+    "llmProvider": "groq",
+    "llmAddedTests": 20,
+    "llmMessage": "LLM supplied valid structured functional tests that were merged into stable templates."
+  },
+  "tests": [
+    {
+      "name": "Navigate to /index.jsp and verify page content renders correctly",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/index.jsp",
+      "source_file": "index.jsp",
+      "page_type": "jsp",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/index.jsp"
+        }
+      ]
+    },
+    {
+      "name": "Page /index.jsp renders without errors",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/index.jsp",
+      "source_file": "index.jsp",
+      "page_type": "jsp",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/index.jsp"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ]
+    },
+    {
+      "name": "Navigate to /index.jsp and verify page content renders correctly",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/index.jsp",
+      "source_file": "index.jsp",
+      "page_type": "jsp",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/index.jsp"
+        }
+      ]
+    },
+    {
+      "name": "Page /index.jsp renders without errors",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/index.jsp",
+      "source_file": "index.jsp",
+      "page_type": "jsp",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/index.jsp"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ]
+    },
+    {
+      "name": "Submit product form with valid data",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/product-form.jsp",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/products"
+        },
+        {
+          "type": "fill",
+          "locator": "#name",
+          "value": "Test Product"
+        },
+        {
+          "type": "fill",
+          "locator": "#description",
+          "value": "This is a test product"
+        },
+        {
+          "type": "fill",
+          "locator": "#price",
+          "value": "99.99"
+        },
+        {
+          "type": "click",
+          "locator": "button[type=submit]"
+        }
+      ],
+      "method": "POST"
+    },
+    {
+      "name": "Submit product form with valid data",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/product-form.jsp",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/products"
+        },
+        {
+          "type": "fill",
+          "locator": "#name",
+          "value": "Test Product"
+        },
+        {
+          "type": "fill",
+          "locator": "#description",
+          "value": "This is a test product"
+        },
+        {
+          "type": "fill",
+          "locator": "#price",
+          "value": "99.99"
+        },
+        {
+          "type": "click",
+          "locator": "button[type=submit]"
+        }
+      ],
+      "method": "POST"
+    },
+    {
+      "name": "View product list page",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/product-list.jsp",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/products"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "name": "View product list page",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/product-list.jsp",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/products"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "name": "Delete product",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/product-list.jsp",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/products?action=delete&id=1"
+        },
+        {
+          "type": "click",
+          "locator": "button[type=submit]"
+        }
+      ],
+      "method": "POST"
+    },
+    {
+      "name": "Delete product",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/product-list.jsp",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/products?action=delete&id=1"
+        },
+        {
+          "type": "click",
+          "locator": "button[type=submit]"
+        }
+      ],
+      "method": "POST"
+    },
+    {
+      "name": "View product details page",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/product-details.jsp",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/products?id=1"
+        }
+      ],
+      "method": "GET"
+    },
+    {
+      "name": "View product details page",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/product-details.jsp",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/products?id=1"
+        }
+      ],
+      "method": "GET"
+    }
+  ]
+}
